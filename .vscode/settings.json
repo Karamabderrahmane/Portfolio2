@@ -1,0 +1,16 @@
+{
+    "chat.implicitContext.suggestedContext": false,
+    "chat.detectParticipant.enabled": true,
+    "chat.editRequests": "inline",
+    "chat.emptyChatState.enabled": true,
+    "chat.agent.enabled": true,
+    "chat.agent.thinkingStyle": "collapsed",
+    "chat.checkpoints.enabled": false,
+    "editor.inlineSuggest.edits.allowCodeShifting": "never",
+    "chat.disableAIFeatures": false,
+    "javascript.suggest.names": false,
+    "github.copilot.nextEditSuggestions.enabled": false,
+    "chat.modeFilesLocations": {
+        ".github/chatmodes": false
+    }
+}

@@ -1,0 +1,156 @@
+<?php require_once "BackEnd/contact.php"; ?>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="author" content="Ziouchi Karam">
+    <meta name="description" content="Portfolio">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>| Karam's Portfolio</title>
+
+    <link rel="stylesheet" href="Css/style2.css">
+    <link rel="icon" href="img/icon.png">
+
+    <style>
+        .message-success {
+            color: #2bffff;
+            background-color: rgba(43, 255, 255, 0.12);
+            padding: 12px;
+            border-radius: 6px;
+            text-align: center;
+            margin: 20px auto;
+            width: 60%;
+            border: 1px solid rgba(43,255,255,0.3);
+        }
+        .message-error {
+            color: #ff6b6b;
+            background-color: rgba(255, 107, 107, 0.12);
+            padding: 12px;
+            border-radius: 6px;
+            text-align: center;
+            margin: 20px auto;
+            width: 60%;
+            border: 1px solid rgba(255,107,107,0.3);
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- ================================= HEADER ================================= -->
+<header>
+
+    <h1>Hello, I'm Karam Abderrahmane Ziouchi</h1>
+    <img src="img/profile2.jpg" alt="Karam's Photo">
+
+    
+
+    <nav>
+        <ul>
+            <li><a href="#top">Home</a></li>
+            <li><a href="#Skills">Skills</a></li>
+            <li><a href="#About-me">About Me</a></li>
+            <li><a href="#Contact">Contact</a></li>
+        </ul>
+    </nav>
+</header>
+
+
+<!-- ================================= MAIN ================================= -->
+<main>
+
+<!-- ---------- SKILLS ---------- -->
+<section id="Skills">
+    <h2 id="title">My Skills</h2>
+
+    <section id="Skills-items">
+
+        <section class="Skill1">
+            <article>
+                <h2>Web Developer</h2>
+                <p>I create beautiful and functional websites with HTML, CSS, and JavaScript. Responsive across all devices.</p>
+            </article>
+        </section>
+
+        <section class="Skill2">
+            <article>
+                <h2>Programmer</h2>
+                <p>Writing clean, efficient code in multiple languages. Strong problem-solving techniques.</p>
+            </article>
+        </section>
+
+        <section class="Skill3">
+            <article>
+                <h2>UI/UX Designer</h2>
+                <p>Designing intuitive user interfaces with focus on usability and modern design patterns.</p>
+            </article>
+        </section>
+
+    </section>
+</section>
+
+
+
+<!-- ---------- ABOUT ME ---------- -->
+<section id="About-me">
+    <img src="img/about1.jpg" alt="About photo 1">
+
+    <section id="block">
+        <h2 id="title2">About Me</h2>
+
+        <p>
+            I'm a passionate software engineer focused on web development, UI/UX, and programming.
+            I love turning ideas into real projects and continuously learning new technologies.
+        </p>
+    </section>
+
+    <img src="img/about2.jpg" alt="About photo 2">
+</section>
+
+<img id="signature" src="img/signature.png" alt="Signature">
+<h3>My Signature</h3>
+
+
+
+<!-- ---------- CONTACT ---------- -->
+<section id="Contact" class="contact">
+    <h2 id="title3">Contact Me</h2>
+
+    <!-- PHP MESSAGE -->
+    <?php if (!empty($formMessage)) : ?>
+        <div class="message-<?= $formMessageClass ?>">
+            <?= $formMessage ?>
+        </div>
+    <?php endif; ?>
+
+    <form method="post" action="#Contact">
+
+        <label for="name">Name</label>
+        <input type="text" id="name" name="name"
+               value="<?= htmlspecialchars($name ?? '') ?>" required>
+
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email"
+               value="<?= htmlspecialchars($_POST['email'] ?? '') ?>" required>
+
+        <label for="message">Message</label>
+        <textarea id="message" name="message" rows="5" required>
+<?= htmlspecialchars($message ?? '') ?>
+        </textarea>
+
+        <input type="submit" value="Send">
+        <input type="reset" value="Reset">
+
+    </form>
+</section>
+
+</main>
+
+
+<!-- ================================= FOOTER ================================= -->
+<footer>
+    <p>&copy; 2025 Karam Ziouchi. All rights reserved.</p>
+</footer>
+
+</body>
+</html>
